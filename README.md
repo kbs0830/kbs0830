@@ -24,6 +24,14 @@
 kbs0830@github:~$ █
 ```
 
+<div align="center">
+
+🌐 **[kbs0830.com](https://kbs0830.com)** — 我的個人網站，跑在家裡的桌機上
+
+<a href="https://kbs0830.com/status"><img src="https://kbs0830.com/api/badge/uptime" alt="uptime" /></a>
+
+</div>
+
 <br/>
 
 ---
