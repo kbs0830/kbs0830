@@ -68,8 +68,7 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 ## 最近寫的 · Writing
 
-<!-- BLOG-POST-LIST:START -->
-- [在便宜手機上按遍每一顆按鈕：功能都對，慢的是整頁重算樣式](https://kbs0830.com/blog/a21s-buttons-dark-mode)
+<!-- BLOG-POST-LIST:START -->- [在便宜手機上按遍每一顆按鈕：功能都對，慢的是整頁重算樣式](https://kbs0830.com/blog/a21s-buttons-dark-mode)
 - [用便宜手機把整個網站巡一遍：懸空的「·」、只在慢手機出現的版面位移，和只在深夜失敗的測試](https://kbs0830.com/blog/mobile-sweep-dangling-dots-suspense-cls)
 - [把「文件問答」縮成一頁：門檻只差 0.02，還有為什麼不混關鍵字](https://kbs0830.com/blog/private-doc-qa-small-corpus-threshold)
 - [給個人網站做一次全身健檢：三支小腳本找出重複程式、舊寫法，還有一支 5 次壞 3 次的測試](https://kbs0830.com/blog/codebase-health-check-node26-tailwind4)
