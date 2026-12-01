@@ -1,4 +1,4 @@
-# PINGWEI LI
+<a href="https://kbs0830.com"><img src="https://kbs0830.com/opengraph-image" alt="PINGWEI LI — AI Engineer · Web Developer · Kaohsiung ⇄ Fukuoka" width="100%" /></a>
 
 高雄出身的學生開發者，專注於 AI 工具應用與網頁開發。<br>
 就讀國立高科大智慧商務系，使用 Claude & Gemini 打造 AI × Web 專案。
@@ -20,6 +20,13 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 ## 技能 · Skills
 
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,flask,opencv,nextjs,react,ts,tailwind,threejs,raspberrypi,arduino,git&theme=dark&perline=12" />
+    <img src="https://skillicons.dev/icons?i=py,fastapi,flask,opencv,nextjs,react,ts,tailwind,threejs,raspberrypi,arduino,git&theme=light&perline=12" alt="Python, FastAPI, Flask, OpenCV, Next.js, React, TypeScript, Tailwind CSS, Three.js, Raspberry Pi, Arduino, Git" />
+  </picture>
+</p>
+
 - **AI · 機器学習**　Python、YOLOv8、ONNX Runtime、TensorFlow.js、Gemini API、OpenCV
 - **後端 · バックエンド**　FastAPI、Flask、REST API 設計、Google Sheets API
 - **前端 · フロントエンド**　Next.js、React、TypeScript、Tailwind CSS、Three.js / React Three Fiber
@@ -27,27 +34,49 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 ## 製作物 · Projects
 
-**[個人網站 · kbs0830.com](https://kbs0830.com/projects/kbs0830-web)** · [原始碼](https://github.com/kbs0830/kbs0830_web)<br>
-不租雲端主機，跑在自己的桌機上，經 Cloudflare Tunnel 對外。push 即部署、健檢失敗自動退回上一版，部署停站從 5～40 秒縮到 1～2 秒。<br>
-<sub>Next.js · React · TypeScript · Cloudflare · GitHub Actions</sub>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kbs0830.com/projects/kbs0830-web"><img src="https://kbs0830.com/projects/kbs0830-web/opengraph-image" alt="個人網站 kbs0830.com：部署停站 5～40 秒縮到 1～2 秒" width="100%" /></a>
+      <sub>自架在桌機、經 Cloudflare Tunnel 對外的個人網站 · <a href="https://github.com/kbs0830/kbs0830_web">原始碼</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kbs0830.com/projects/fr24-receiver"><img src="https://kbs0830.com/projects/fr24-receiver/opengraph-image" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則" width="100%" /></a>
+      <sub>樹莓派＋SDR 電視棒接收飛機的 ADS-B 訊號，即時狀態接到網站上</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kbs0830.com/projects/election-map"><img src="https://kbs0830.com/projects/election-map/opengraph-image" alt="台灣選舉地圖：細到 368 個鄉鎮市區" width="100%" /></a>
+      <sub>中選會開放資料做成的互動地圖，細到 368 個鄉鎮市區</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://kbs0830.com/projects/auto-following-robot"><img src="https://kbs0830.com/projects/auto-following-robot/opengraph-image" alt="自動跟隨機器人：2024 全國專題競賽動力機械群佳作" width="100%" /></a>
+      <sub>Jetson Nano＋YOLOv8 即時追蹤，2024 全國專題競賽佳作</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://kbs0830.com/projects/foodlens-advisor"><img src="https://kbs0830.com/projects/foodlens-advisor/opengraph-image" alt="食物辨識助手 FoodLens Advisor：影像不上傳" width="100%" /></a>
+      <sub>瀏覽器端 YOLOv8 辨識食物，影像不離裝置 · <a href="https://github.com/kbs0830/FoodLens-Advisor">原始碼</a></sub>
+    </td>
+    <td width="50%" valign="middle" align="center">
+      <a href="https://kbs0830.com/#portfolio">其他作品與課程專題 →</a>
+    </td>
+  </tr>
+</table>
 
-**[自架 FR24 雷達站 · Home ADS-B Receiver](https://kbs0830.com/projects/fr24-receiver)**<br>
-樹莓派＋SDR 電視棒，接收飛機在 1090 MHz 廣播的 ADS-B 訊號，解碼後分享給 Flightradar24，即時狀態接到網站上。<br>
-<sub>Raspberry Pi · ADS-B · SDR · Node.js</sub>
+## 最近寫的 · Writing
 
-**[台灣選舉地圖 · Taiwan Election Map](https://kbs0830.com/projects/election-map)**<br>
-縣市長、總統、立委、議員、村里長與全國性公投的互動地圖，細到 368 個鄉鎮市區。資料來自中選會開放資料，每個資料集畫圖前都先和官方數字對過。<br>
-<sub>Python · Data Viz · SVG · Open Data</sub>
+<!-- BLOG-POST-LIST:START -->
+- [在便宜手機上按遍每一顆按鈕：功能都對，慢的是整頁重算樣式](https://kbs0830.com/blog/a21s-buttons-dark-mode)
+- [用便宜手機把整個網站巡一遍：懸空的「·」、只在慢手機出現的版面位移，和只在深夜失敗的測試](https://kbs0830.com/blog/mobile-sweep-dangling-dots-suspense-cls)
+- [把「文件問答」縮成一頁：門檻只差 0.02，還有為什麼不混關鍵字](https://kbs0830.com/blog/private-doc-qa-small-corpus-threshold)
+- [給個人網站做一次全身健檢：三支小腳本找出重複程式、舊寫法，還有一支 5 次壞 3 次的測試](https://kbs0830.com/blog/codebase-health-check-node26-tailwind4)
+- [寫了三個給工程師用的小工具：cron 的「或」、JWT 不驗簽，和只採信官方明說的設定檢查](https://kbs0830.com/blog/cron-jwt-tunnel-config-tools)
+<!-- BLOG-POST-LIST:END -->
 
-**[自動跟隨機器人 · Auto-Following Robot](https://kbs0830.com/projects/auto-following-robot)**<br>
-Jetson Nano 跑 YOLOv8 即時辨識人員，Arduino 控制底盤追蹤目標。2024 年全國專題競賽動力機械群佳作。<br>
-<sub>Python · Jetson Nano · YOLOv8 · OpenCV · Arduino</sub>
-
-**[食物辨識助手 · FoodLens Advisor](https://kbs0830.com/projects/foodlens-advisor)** · [原始碼](https://github.com/kbs0830/FoodLens-Advisor)<br>
-瀏覽器端 YOLOv8（ONNX Runtime）辨識食物，影像不離裝置，只把文字標籤送給 Gemini 做營養分析。<br>
-<sub>Python · FastAPI · YOLOv8 · ONNX Runtime · Gemini API</sub>
-
-其他作品與課程專題 → [kbs0830.com/#portfolio](https://kbs0830.com/#portfolio)
+→ [全部文章](https://kbs0830.com/blog)
 
 ## 連絡先 · Contact
 
