@@ -1,0 +1,24 @@
+name: 最新文章
+
+# 每天從 kbs0830.com/feed.xml 抓最新 5 篇文章，更新 README 的 BLOG-POST-LIST 區塊（沒有新文章就不 commit）
+on:
+  schedule:
+    - cron: "17 22 * * *" # 每天台灣時間 06:17
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gautamkrishnar/blog-post-workflow@v1
+        with:
+          feed_list: "https://kbs0830.com/feed.xml"
+          max_post_count: 5
+          template: "- [$title]($url)$newline"
+          commit_message: "docs: 更新最新文章"
+          # 不要每 50 天自動塞一個空 commit；文章更新本身就會讓 repo 保持活躍
+          enable_keepalive: false
