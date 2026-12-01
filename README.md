@@ -1,183 +1,61 @@
-<div align="center">
+# PINGWEI LI
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:0a0e1a,50:0d1b2a,100:1a1a3e&height=220&section=header&text=kbs0830%40github%3A~%24&fontSize=46&fontColor=00d4ff&fontAlignY=40&desc=%E2%96%88%20Computer%20Vision%20%C2%B7%20LLM%20%C2%B7%20Full-Stack&descSize=17&descAlignY=62&descColor=4a7fa8&animation=fadeIn" width="100%" />
+高雄出身的學生開發者，專注於 AI 工具應用與網頁開發。<br>
+就讀國立高科大智慧商務系，使用 Claude & Gemini 打造 AI × Web 專案。
 
-<br/>
+Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&duration=2400&pause=1200&color=00D4FF&center=true&vCenter=true&multiline=false&repeat=true&width=560&lines=%24+whoami+%E2%86%92+%40kbs0830;%24+cat+focus.txt+%E2%86%92+%E9%9B%BB%E8%85%A6%E8%A6%96%E8%A6%BA+%7C+LLM+%7C+%E5%85%A8%E7%AB%AF%E9%96%8B%E7%99%BC;%24+ls+skills%2F+%E2%86%92+Python+Next.js+YOLOv8+LabVIEW;%24+git+log+--oneline+%E2%86%92+still+learning%2C+still+shipping;%24+_%E2%96%8C" alt="Typing Animation" />
+[kbs0830.com](https://kbs0830.com) · [履歷 · Resume](https://kbs0830.com/resume) · [部落格 · Blog](https://kbs0830.com/blog)
 
-<br/><br/>
+<br>
 
-</div>
+## 自己紹介 · About
 
----
+- 就讀　國立高科大 智慧商務系 · 三年級
+- 所在　高雄 🇹🇼 ⇄ 福岡 🇯🇵
+- 專長　AI × Web
+- 工具　Claude Code
+- 日語　N5 学習中
+- 興趣　交通運輸 · 鐵道
 
-### `kbs0830@github:~$ cat profile.txt`
+## 技能 · Skills
 
-```bash
-  handle    →  @kbs0830
-  focus     →  電腦視覺 · LLM 整合 · 全端開發
-  explored  →  嵌入式系統 · 雲端服務 · 行動應用 · 資料工程
-  note      →  broad exposure, still learning
-               AI / Vision is the deepest so far
+- **AI · 機器学習**　Python、YOLOv8、ONNX Runtime、TensorFlow.js、Gemini API、OpenCV
+- **後端 · バックエンド**　FastAPI、Flask、REST API 設計、Google Sheets API
+- **前端 · フロントエンド**　Next.js、React、TypeScript、Tailwind CSS、Three.js / React Three Fiber
+- **工具 · 開発環境**　Git、Jetson Nano、Raspberry Pi、Arduino、丙級電腦硬體裝修
 
-kbs0830@github:~$ █
-```
+## 製作物 · Projects
 
-<div align="center">
+**[個人網站 · kbs0830.com](https://kbs0830.com/projects/kbs0830-web)** · [原始碼](https://github.com/kbs0830/kbs0830_web)<br>
+不租雲端主機，跑在自己的桌機上，經 Cloudflare Tunnel 對外。push 即部署、健檢失敗自動退回上一版，部署停站從 5～40 秒縮到 1～2 秒。<br>
+<sub>Next.js · React · TypeScript · Cloudflare · GitHub Actions</sub>
 
-🌐 **[kbs0830.com](https://kbs0830.com)** — 我的個人網站，跑在家裡的桌機上
+**[自架 FR24 雷達站 · Home ADS-B Receiver](https://kbs0830.com/projects/fr24-receiver)**<br>
+樹莓派＋SDR 電視棒，接收飛機在 1090 MHz 廣播的 ADS-B 訊號，解碼後分享給 Flightradar24，即時狀態接到網站上。<br>
+<sub>Raspberry Pi · ADS-B · SDR · Node.js</sub>
 
-<a href="https://kbs0830.com/status"><img src="https://kbs0830.com/api/badge/uptime" alt="uptime" /></a>
+**[台灣選舉地圖 · Taiwan Election Map](https://kbs0830.com/projects/election-map)**<br>
+縣市長、總統、立委、議員、村里長與全國性公投的互動地圖，細到 368 個鄉鎮市區。資料來自中選會開放資料，每個資料集畫圖前都先和官方數字對過。<br>
+<sub>Python · Data Viz · SVG · Open Data</sub>
 
-</div>
+**[自動跟隨機器人 · Auto-Following Robot](https://kbs0830.com/projects/auto-following-robot)**<br>
+Jetson Nano 跑 YOLOv8 即時辨識人員，Arduino 控制底盤追蹤目標。2024 年全國專題競賽動力機械群佳作。<br>
+<sub>Python · Jetson Nano · YOLOv8 · OpenCV · Arduino</sub>
 
-<br/>
+**[食物辨識助手 · FoodLens Advisor](https://kbs0830.com/projects/foodlens-advisor)** · [原始碼](https://github.com/kbs0830/FoodLens-Advisor)<br>
+瀏覽器端 YOLOv8（ONNX Runtime）辨識食物，影像不離裝置，只把文字標籤送給 Gemini 做營養分析。<br>
+<sub>Python · FastAPI · YOLOv8 · ONNX Runtime · Gemini API</sub>
 
----
+其他作品與課程專題 → [kbs0830.com/#portfolio](https://kbs0830.com/#portfolio)
 
-### `> tech_stack --list`
+## 連絡先 · Contact
 
-<div align="center">
+歡迎合作、技術交流，或單純閒聊。
 
-**AI / ML**
+- Email　otemon.pcwork@gmail.com
+- Instagram　[@pingwei_0830](https://www.instagram.com/pingwei_0830/)
 
-<img src="https://skillicons.dev/icons?i=py,pytorch,tensorflow,opencv&theme=dark" />
-&nbsp;
-<img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=00d4ff" alt="Pandas" />
-<img src="https://img.shields.io/badge/YOLOv8-00d4ff?style=flat-square&logoColor=black" alt="YOLOv8" />
-<img src="https://img.shields.io/badge/ONNX-00d4ff?style=flat-square&logo=onnx&logoColor=black" alt="ONNX" />
-<img src="https://img.shields.io/badge/Gemini_AI-00d4ff?style=flat-square&logo=google&logoColor=black" alt="Gemini" />
+<br>
 
-<br/><br/>
-
-**後端 · Backend**
-
-<img src="https://skillicons.dev/icons?i=fastapi,flask,nodejs,php,docker&theme=dark" />
-
-<br/><br/>
-
-**資料庫 · Database**
-
-<img src="https://skillicons.dev/icons?i=sqlite,mysql&theme=dark" />
-
-<br/><br/>
-
-**前端 · Frontend**
-
-<img src="https://skillicons.dev/icons?i=nextjs,react,ts,js,html,css,tailwind,threejs&theme=dark" />
-
-<br/><br/>
-
-**嵌入式 · Embedded & Automation**
-
-<img src="https://skillicons.dev/icons?i=arduino,c,cpp,qt&theme=dark" />
-&nbsp;
-<img src="https://img.shields.io/badge/LabVIEW-FFDB00?style=flat-square&logoColor=black" alt="LabVIEW" />
-
-<br/><br/>
-
-**雲端 · Cloud**
-
-<img src="https://skillicons.dev/icons?i=aws,azure,gcp&theme=dark" />
-
-<br/><br/>
-
-**語言 · Other Languages**
-
-<img src="https://skillicons.dev/icons?i=java,cs,flutter&theme=dark" />
-
-<br/><br/>
-
-**開発環境 · Tools**
-
-<img src="https://skillicons.dev/icons?i=git,github,vscode,linux,postman,windows&theme=dark" />
-
-<br/><br/>
-
-**AI 助手 · AI Assistants**
-
-<img src="https://img.shields.io/badge/Claude_Code-D97706?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
-<img src="https://img.shields.io/badge/OpenAI_Codex-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI Codex" />
-<img src="https://img.shields.io/badge/Gemini-4285F4?style=flat-square&logo=google&logoColor=white" alt="Gemini" />
-
-</div>
-
-<br/>
-
----
-
-### `> ls ./projects`
-
-<br/>
-
-| 専案 | 技術棧 | 說明 |
-|------|--------|------|
-| 🔍 **Food Vision Analyzer** | YOLOv8 · Gemini AI · ONNX | 影像留本機的隱私優先食品辨識，薄客戶端架構 |
-| 💹 **Exchange Rate Engine** | Flask · SQLite · Yahoo Finance | 多銀行並行爬蟲 + 購買力決策引擎 |
-
-<br/>
-
----
-
-### `> stats --dashboard`
-
-<div align="center">
-
-<!-- Visitors Count -->
-<img src="https://komarev.com/ghpvc/?username=kbs0830&color=00d4ff&style=for-the-badge&label=VISITORS" alt="visitors" />
-
-<br/><br/>
-
-<!-- GitHub Trophy -->
-<img src="https://github-profile-trophy.vercel.app/?username=kbs0830&theme=darkhub&no-frame=true&column=6&margin-w=8" />
-
-<br/><br/>
-
-<!-- Profile Stats Card + Top Skills 並排 -->
-<img src="https://github-readme-stats.vercel.app/api?username=kbs0830&show_icons=true&bg_color=0d1117&border_color=21262d&title_color=00d4ff&text_color=8b949e&icon_color=7b2fff&hide_border=false&count_private=true&include_all_commits=true" height="170" />
-&nbsp;
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=kbs0830&layout=compact&bg_color=0d1117&border_color=21262d&title_color=00d4ff&text_color=8b949e&icon_color=7b2fff&langs_count=8" height="170" />
-
-<br/><br/>
-
-<!-- GitHub Streak Stats -->
-<img src="https://streak-stats.demolab.com?user=kbs0830&theme=dark&background=0d1117&border=21262d&ring=00d4ff&fire=7b2fff&currStreakLabel=00d4ff&sideLabels=8b949e&dates=8b949e&currStreakNum=c9d1d9&sideNums=c9d1d9" />
-
-<br/><br/>
-
-<!-- Activity Graph -->
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=kbs0830&bg_color=0d1117&color=00d4ff&line=7b2fff&point=00d4ff&area=true&area_color=0d2137&hide_border=true" width="95%" />
-
-</div>
-
-<br/>
-
----
-
-### `> watch ./contribution.svg`
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kbs0830/kbs0830/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/kbs0830/kbs0830/output/snake.svg" alt="contribution snake animation" />
-</picture>
-
-</div>
-
-<br/>
-
----
-
-<div align="center">
-
-<a href="https://github.com/kbs0830">
-  <img src="https://img.shields.io/badge/GitHub-@kbs0830-21262d?style=flat-square&logo=github&logoColor=00d4ff" />
-</a>
-
-<br/><br/>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1a3e,60:0d1b2a,100:0a0e1a&height=120&section=footer&animation=fadeIn" width="100%" />
-
-</div>
+<a href="https://kbs0830.com/status"><img src="https://kbs0830.com/api/badge/uptime" alt="kbs0830.com uptime" /></a>
