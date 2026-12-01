@@ -22,8 +22,8 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,flask,opencv,nextjs,react,ts,tailwind,threejs,raspberrypi,arduino,git&theme=dark&perline=12" />
-    <img src="https://skillicons.dev/icons?i=py,fastapi,flask,opencv,nextjs,react,ts,tailwind,threejs,raspberrypi,arduino,git&theme=light&perline=12" alt="Python, FastAPI, Flask, OpenCV, Next.js, React, TypeScript, Tailwind CSS, Three.js, Raspberry Pi, Arduino, Git" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=dark&perline=12" />
+    <img src="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=light&perline=12" alt="Python, FastAPI, Flask, OpenCV, Next.js, React, TypeScript, Tailwind CSS, Three.js, Raspberry Pi, Arduino, Git" />
   </picture>
 </p>
 
