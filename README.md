@@ -69,11 +69,11 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [在便宜手機上按遍每一顆按鈕：功能都對，慢的是整頁重算樣式](https://kbs0830.com/blog/a21s-buttons-dark-mode)
-- [用便宜手機把整個網站巡一遍：懸空的「·」、只在慢手機出現的版面位移，和只在深夜失敗的測試](https://kbs0830.com/blog/mobile-sweep-dangling-dots-suspense-cls)
-- [把「文件問答」縮成一頁：門檻只差 0.02，還有為什麼不混關鍵字](https://kbs0830.com/blog/private-doc-qa-small-corpus-threshold)
-- [給個人網站做一次全身健檢：三支小腳本找出重複程式、舊寫法，還有一支 5 次壞 3 次的測試](https://kbs0830.com/blog/codebase-health-check-node26-tailwind4)
-- [寫了三個給工程師用的小工具：cron 的「或」、JWT 不驗簽，和只採信官方明說的設定檢查](https://kbs0830.com/blog/cron-jwt-tunnel-config-tools)
+- [自架主機的硬體紀錄：每分鐘量一次 CPU、RAM、GPU、硬碟，取樣本身只用一個核心的 0.2%](https://kbs0830.com/blog/host-hardware-log)
+- [部署不用再停站：讓 server.js 當前門，新版在旁邊開好才切過去](https://kbs0830.com/blog/zero-downtime-deploy-front-door)
+- [手機看得到的工人看板：一個總機 session 派工，/admin/workers 看進度](https://kbs0830.com/blog/admin-workers-board-dispatch)
+- [機場今天有延誤嗎？延誤怎麼定義、METAR 天氣電報怎麼翻成一句話，以及為什麼只敢說「可能」](https://kbs0830.com/blog/airport-delay-metar-plain-words)
+- [按上一頁不用重載，換頁也量得到速度：bfcache 跟站內換頁的 Web Vitals](https://kbs0830.com/blog/bfcache-soft-navigation-vitals)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
