@@ -69,11 +69,11 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [自架主機的硬體紀錄：每分鐘量一次 CPU、RAM、GPU、硬碟，取樣本身只用一個核心的 0.2%](https://kbs0830.com/blog/host-hardware-log)
-- [部署不用再停站：讓 server.js 當前門，新版在旁邊開好才切過去](https://kbs0830.com/blog/zero-downtime-deploy-front-door)
-- [手機看得到的工人看板：一個總機 session 派工，/admin/workers 看進度](https://kbs0830.com/blog/admin-workers-board-dispatch)
-- [機場今天有延誤嗎？延誤怎麼定義、METAR 天氣電報怎麼翻成一句話，以及為什麼只敢說「可能」](https://kbs0830.com/blog/airport-delay-metar-plain-words)
-- [按上一頁不用重載，換頁也量得到速度：bfcache 跟站內換頁的 Web Vitals](https://kbs0830.com/blog/bfcache-soft-navigation-vitals)
+- [一支 2020 年的入門手機跑 16 個新頁面：LCP 中位數 0.82 秒，但首頁的主執行緒只有 31 fps](https://kbs0830.com/blog/a21s-16-pages-real-vs-emulated-1202)
+- [國道客運開放資料：只有一半路線有票價，頁面就照實只放一半](https://kbs0830.com/blog/intercity-bus-half-routes-have-fares)
+- [捷運站號與月台資料：每一筆都要有出處，官網的內部 API 不去打](https://kbs0830.com/blog/mrt-platforms-official-source-no-internal-api)
+- [高鐵上刷過去的是哪一班車？沒有里程資料，就用「最短行駛分鐘」當距離](https://kbs0830.com/blog/thsr-crossing-timetable-pdf-chainage)
+- [小工具從 53 個併成 41 個：流量資料只有 8 天，怎麼決定誰留下](https://kbs0830.com/blog/tools-53-to-41-merge-308)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
