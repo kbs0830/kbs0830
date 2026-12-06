@@ -18,6 +18,16 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 - 日語　N5 学習中
 - 興趣　交通運輸 · 鐵道
 
+## 旅行小工具 · Tools
+
+在高雄和福岡之間來回，順手做的 36 個小工具，免費、不用登入：
+
+- [日幣換匯比價](https://kbs0830.com/tools/jpy)：台銀、玉山、兆豐、永豐、華南今天誰最划算
+- [日本天氣與穿搭](https://kbs0830.com/tools/japan-weather)：9 個城市現在幾度、該穿什麼
+- [機場距離・抵達時間](https://kbs0830.com/tools/airport-distance)：從機場到市區要多久
+
+→ [全部 36 個工具](https://kbs0830.com/tools)
+
 ## 技能 · Skills
 
 <p>
@@ -37,28 +47,28 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/kbs0830-web"><img src="https://kbs0830.com/projects/kbs0830-web/opengraph-image" alt="個人網站 kbs0830.com：部署停站 5～40 秒縮到 1～2 秒" width="100%" /></a>
+      <a href="https://kbs0830.com/projects/kbs0830-web"><img src="https://kbs0830.com/projects/kbs0830-web/opengraph-image-1000hc" alt="個人網站 kbs0830.com：部署停站 5～40 秒縮到 1～2 秒" width="100%" /></a>
       <sub>自架在桌機、經 Cloudflare Tunnel 對外的個人網站 · <a href="https://github.com/kbs0830/kbs0830_web">原始碼</a></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/fr24-receiver"><img src="https://kbs0830.com/projects/fr24-receiver/opengraph-image" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則" width="100%" /></a>
+      <a href="https://kbs0830.com/projects/fr24-receiver"><img src="https://kbs0830.com/projects/fr24-receiver/opengraph-image-1000hc" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則" width="100%" /></a>
       <sub>樹莓派＋SDR 電視棒接收飛機的 ADS-B 訊號，即時狀態接到網站上</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/election-map"><img src="https://kbs0830.com/projects/election-map/opengraph-image" alt="台灣選舉地圖：細到 368 個鄉鎮市區" width="100%" /></a>
+      <a href="https://kbs0830.com/projects/election-map"><img src="https://kbs0830.com/projects/election-map/opengraph-image-1000hc" alt="台灣選舉地圖：細到 368 個鄉鎮市區" width="100%" /></a>
       <sub>中選會開放資料做成的互動地圖，細到 368 個鄉鎮市區</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/auto-following-robot"><img src="https://kbs0830.com/projects/auto-following-robot/opengraph-image" alt="自動跟隨機器人：2024 全國專題競賽動力機械群佳作" width="100%" /></a>
+      <a href="https://kbs0830.com/projects/auto-following-robot"><img src="https://kbs0830.com/projects/auto-following-robot/opengraph-image-1000hc" alt="自動跟隨機器人：2024 全國專題競賽動力機械群佳作" width="100%" /></a>
       <sub>Jetson Nano＋YOLOv8 即時追蹤，2024 全國專題競賽佳作</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/foodlens-advisor"><img src="https://kbs0830.com/projects/foodlens-advisor/opengraph-image" alt="食物辨識助手 FoodLens Advisor：影像不上傳" width="100%" /></a>
-      <sub>瀏覽器端 YOLOv8 辨識食物，影像不離裝置 · <a href="https://github.com/kbs0830/FoodLens-Advisor">原始碼</a></sub>
+      <a href="https://kbs0830.com/tools"><img src="https://kbs0830.com/tools/opengraph-image-mjz8mf" alt="台日旅行與生活小工具 36 個" width="100%" /></a>
+      <sub>日幣換匯比價、日本天氣穿搭、機場距離等 36 個台日旅行小工具，免登入</sub>
     </td>
     <td width="50%" valign="middle" align="center">
       <a href="https://kbs0830.com/#portfolio">其他作品與課程專題 →</a>
