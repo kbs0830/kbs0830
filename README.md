@@ -48,7 +48,7 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
   <tr>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/projects/kbs0830-web"><img src="https://kbs0830.com/projects/kbs0830-web/opengraph-image-1000hc" alt="個人網站 kbs0830.com：部署停站 5～40 秒縮到 1～2 秒" width="100%" /></a>
-      <sub>自架在桌機、經 Cloudflare Tunnel 對外的個人網站 · <a href="https://github.com/kbs0830/kbs0830_web">原始碼</a></sub>
+      <sub>自架在桌機、經 Cloudflare Tunnel 對外的個人網站</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/projects/fr24-receiver"><img src="https://kbs0830.com/projects/fr24-receiver/opengraph-image-1000hc" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則" width="100%" /></a>
