@@ -79,11 +79,11 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [一支 2020 年的入門手機跑 16 個新頁面：LCP 中位數 0.82 秒，但首頁的主執行緒只有 31 fps](https://kbs0830.com/blog/a21s-16-pages-real-vs-emulated-1202)
-- [國道客運開放資料：只有一半路線有票價，頁面就照實只放一半](https://kbs0830.com/blog/intercity-bus-half-routes-have-fares)
-- [捷運站號與月台資料：每一筆都要有出處，官網的內部 API 不去打](https://kbs0830.com/blog/mrt-platforms-official-source-no-internal-api)
-- [高鐵上刷過去的是哪一班車？沒有里程資料，就用「最短行駛分鐘」當距離](https://kbs0830.com/blog/thsr-crossing-timetable-pdf-chainage)
-- [小工具從 53 個併成 41 個：流量資料只有 8 天，怎麼決定誰留下](https://kbs0830.com/blog/tools-53-to-41-merge-308)
+- [雷達 Shorts 自動產生：程式合成音樂與音效、對拍點剪接、逐字大字幕](https://kbs0830.com/blog/radar-shorts-synth-audio)
+- [座標 API 對外延遲 5 分鐘，直播用金鑰維持即時：不放網址、timing-safe 比對、log 遮掉](https://kbs0830.com/blog/radar-live-api-delay-key)
+- [雷達「今天幾架」直播寫 67、網站寫 117：同一個數字，兩種定義](https://kbs0830.com/blog/radar-today-count-two-definitions)
+- [我的 ADS-B 雷達漏了多少班？用機場時刻表當標準答案，算出捕捉率](https://kbs0830.com/blog/radar-capture-rate)
+- [全站 UI/UX 健檢：98 頁實測找出的 5 個大問題（axe 零違規，但找不到、點不到、看不懂）](https://kbs0830.com/blog/site-ux-audit-98-pages)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
