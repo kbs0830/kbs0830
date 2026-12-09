@@ -79,11 +79,11 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [雷達 Shorts 自動產生：程式合成音樂與音效、對拍點剪接、逐字大字幕](https://kbs0830.com/blog/radar-shorts-synth-audio)
-- [座標 API 對外延遲 5 分鐘，直播用金鑰維持即時：不放網址、timing-safe 比對、log 遮掉](https://kbs0830.com/blog/radar-live-api-delay-key)
-- [雷達「今天幾架」直播寫 67、網站寫 117：同一個數字，兩種定義](https://kbs0830.com/blog/radar-today-count-two-definitions)
-- [我的 ADS-B 雷達漏了多少班？用機場時刻表當標準答案，算出捕捉率](https://kbs0830.com/blog/radar-capture-rate)
-- [全站 UI/UX 健檢：98 頁實測找出的 5 個大問題（axe 零違規，但找不到、點不到、看不懂）](https://kbs0830.com/blog/site-ux-audit-98-pages)
+- [部署失敗的真兇是 Windows commit 記憶體，不是 RAM：可用 9.7 GB 照樣 OOM](https://kbs0830.com/blog/deploy-oom-windows-commit-not-ram)
+- [本機 E2E 排隊的兩個坑：開跑瞬間的 CPU 尖峰、印了「全站掃描」卻沒掃](https://kbs0830.com/blog/e2e-queue-cpu-spike-and-silent-scan)
+- [頁尾瘦身：四個 AI 討論出方案 A，手機首頁頁尾 266px → 156px](https://kbs0830.com/blog/footer-diet-ai-council-plan-a)
+- [首頁大改版：讓三個 AI 先吵一輪再動手，手機從 5.1 屏縮到 4.0 屏](https://kbs0830.com/blog/home-redesign-ai-council)
+- [日本電壓是幾伏？台灣電器能直接用嗎：手機充電器、吹風機、電鍋逐項判斷](https://kbs0830.com/blog/japan-voltage-100v-taiwan-appliances)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
