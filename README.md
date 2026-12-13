@@ -79,11 +79,11 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
+- [小港機場準點率：用自己每 20 分鐘記一次的看板，算出哪家航空、哪條日本線最準](https://kbs0830.com/blog/khh-punctuality)
+- [請假攻略漏算了最常見的請法：請 1 天，第一名卻是「不用請假」](https://kbs0830.com/blog/leave-planner-missed-adjacent-leave)
+- [颱風停飛頁在 12 月開工：資料集裡還住著一個 31 天前就結束的颱風](https://kbs0830.com/blog/typhoon-flights-tool)
 - [班號查詢：IT241、CI110 是哪一班？不加任何外部請求，用站上現有的四份資料拼出一頁](https://kbs0830.com/blog/flight-number-lookup-no-new-api)
 - [台灣人在福岡買 35㎡ 中古公寓：一次性雜費、每年持有成本、修繕積立金為什麼 5 年漲 2 倍](https://kbs0830.com/blog/fukuoka-35sqm-condo-costs-taiwanese-buyer)
-- [福岡垃圾怎麼丟：官方沒有開放品項資料，我只做能合法做的那一半](https://kbs0830.com/blog/fukuoka-garbage-tool)
-- [福岡交通票券划算嗎：算完才發現，地下鐵一日券跟觀光通票大多不用買](https://kbs0830.com/blog/fukuoka-transit-pass-worth-it)
-- [做日本留學預算試算：國保、年金、住民稅的率我一個一個回官方頁對過](https://kbs0830.com/blog/japan-living-cost-official-rates)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
