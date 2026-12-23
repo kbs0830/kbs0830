@@ -83,11 +83,11 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [小港機場準點率：用自己每 20 分鐘記一次的看板，算出哪家航空、哪條日本線最準](https://kbs0830.com/blog/khh-punctuality)
-- [請假攻略漏算了最常見的請法：請 1 天，第一名卻是「不用請假」](https://kbs0830.com/blog/leave-planner-missed-adjacent-leave)
-- [颱風停飛頁在 12 月開工：資料集裡還住著一個 31 天前就結束的颱風](https://kbs0830.com/blog/typhoon-flights-tool)
-- [班號查詢：IT241、CI110 是哪一班？不加任何外部請求，用站上現有的四份資料拼出一頁](https://kbs0830.com/blog/flight-number-lookup-no-new-api)
-- [台灣人在福岡買 35㎡ 中古公寓：一次性雜費、每年持有成本、修繕積立金為什麼 5 年漲 2 倍](https://kbs0830.com/blog/fukuoka-35sqm-condo-costs-taiwanese-buyer)
+- [鐵路封閉了，誰先走？第一版沒過關，換題目重測才做成遊戲](https://kbs0830.com/blog/train-dispatch-blocked-track-retest)
+- [在瀏覽器裡做虛擬風洞：先把標準寫死，再看算得準不準](https://kbs0830.com/blog/wind-tunnel-webgpu-pass-bar-first)
+- [自己寫一個只能訂閱的 MQTT broker：HTTP 每 2 秒輪詢 vs MQTT 實測](https://kbs0830.com/blog/mqtt-over-websocket-own-broker-http-polling-vs-mqtt)
+- [把雷達變成 3D：three.js 畫真實高度、5 分鐘立體尾跡，沒有 WebGL 就退回 2D](https://kbs0830.com/blog/radar-3d-three-js-trails-real-altitude)
+- [Next 16 build 警告「tracing of the whole project」：動態路徑讓 Turbopack 把整個專案打包，5 行註解解決](https://kbs0830.com/blog/build-warning-turbopack-ignore)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
