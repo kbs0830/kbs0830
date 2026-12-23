@@ -64,7 +64,7 @@ jobs:
 
       - name: Open or close the uptime issue
         id: issue
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           UP: ${{ steps.probe.outputs.up }}
           CODE: ${{ steps.probe.outputs.code }}
@@ -113,7 +113,7 @@ jobs:
             --user "$SMTP_USER:$SMTP_PASS" --upload-file mail.txt && echo "sent"
 
       # 放在通知之後：徽章更新失敗不影響開 issue 與寄信
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: always() && steps.probe.outputs.up != ''
 
       - name: Update status badge (only when the state changes)
