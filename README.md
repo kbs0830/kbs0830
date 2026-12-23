@@ -20,13 +20,13 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 ## 旅行小工具 · Tools
 
-在高雄和福岡之間來回，順手做的 36 個小工具，免費、不用登入：
+在高雄和福岡之間來回，順手做的超過 50 個小工具，免費、不用登入：
 
 - [日幣換匯比價](https://kbs0830.com/tools/jpy)：台銀、玉山、兆豐、永豐、華南今天誰最划算
-- [日本天氣與穿搭](https://kbs0830.com/tools/japan-weather)：9 個城市現在幾度、該穿什麼
+- [日本天氣與穿搭](https://kbs0830.com/tools/japan-weather)：日本 20 個以上城市現在幾度、該穿什麼
 - [機場距離・抵達時間](https://kbs0830.com/tools/airport-distance)：從機場到市區要多久
 
-→ [全部 36 個工具](https://kbs0830.com/tools)
+→ [全部工具](https://kbs0830.com/tools)
 
 ## 技能 · Skills
 
@@ -67,8 +67,8 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://kbs0830.com/tools"><img src="assets/tools.png" alt="台日旅行與生活小工具 36 個" width="100%" /></a>
-      <sub>日幣換匯比價、日本天氣穿搭、機場距離等 36 個台日旅行小工具，免登入</sub>
+      <a href="https://kbs0830.com/tools"><img src="assets/tools.png" alt="台日旅行與生活小工具" width="100%" /></a>
+      <sub>日幣換匯比價、日本天氣穿搭、機場距離等超過 50 個台日旅行小工具，免登入</sub>
     </td>
     <td width="50%" valign="middle" align="center">
       <a href="https://kbs0830.com/#portfolio">其他作品與課程專題 →</a>
