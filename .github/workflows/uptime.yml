@@ -6,17 +6,27 @@
 # watchdog 跑在桌機上：停電、整台當機、斷網時它也跟著停，沒人知道網站掛了。
 # 這個 workflow 跑在 GitHub 的雲端機器（ubuntu-latest，不是桌機的 self-hosted runner），每 10 分鐘從外面打一次網站。
 #
+# 看兩個網址（2026-12-23，issue 10）。只看首頁不夠：首頁是 Cloudflare 快取回的，接上斷線備援之後桌機離線也會回 200：
+#   - https://kbs0830.com/?uptime=<時間>：帶查詢字串，繞過邊緣快取。備援接手時回應有 X-Failover: 1
+#   - https://kbs0830.com/api/v1：Cloudflare 不快取 /api/，桌機活著才回得來。備援時不會有內容（原站的 5xx，或備援的 503）
+# 判斷結果（state）：
+#   up           兩個都正常
+#   maintenance  維修模式（scripts/maintenance.ps1）是故意的，不算掛：503＋kbs0830-maintenance，或 X-Failover-Reason: maintenance
+#   failover     桌機離線，訪客看到的是備援的靜態頁
+#   down         訪客也看不到（或只剩 Cloudflare 快取到的頁面）
+#
 # 通知方式（不需要任何 secret 就能用）：
-#   - 連不到 → 開一個標籤 uptime 的 issue「🔴 網站連不到」，GitHub 會寄信通知 repo 擁有者
+#   - failover／down → 開一個標籤 uptime 的 issue，GitHub 會寄信通知 repo 擁有者；兩種互相變化時改標題並留言
 #   - 恢復 → 在 issue 留言「✅ 恢復」並關掉
 #   - 只在狀態改變時通知，掛著的期間不會每 10 分鐘一封
 #   - 有設 repo secret ALERT_SMTP_USER／ALERT_SMTP_PASS（跟 .env.local 同一組 Gmail 應用程式密碼）的話，
 #     同時寄一封到 otemon（系統通知信箱）
 #
-# README 底部的狀態徽章是倉庫裡的 assets/uptime.svg（不靠 kbs0830.com 回應）：只有 online／offline 改變時才 commit。
+# README 底部的狀態徽章是倉庫裡的 assets/uptime.svg（不靠 kbs0830.com 回應）：只有 online／backup／offline 改變時才 commit。
+# 判斷與通知的三個步驟跟 kbs0830_web 的 uptime.yml 相同（測試在那邊的 scripts/failover/uptime-workflow.test.ts），改的時候兩邊一起改。
 #
 # UA 帶 kbs0830-uptime：scripts/lib/raw-traffic.js 不把它算進流量統計。
-# GitHub 的排程不保證準時（尖峰可能晚幾分鐘到十幾分鐘），這是「桌機整個掛掉」的最後防線，不是秒級監控。
+# GitHub 的排程不保證準時：寫每 10 分鐘，實測（2026-12，近 47 次）中位數 6 小時多才跑一次、最久隔 18 小時。這是最後防線，不能當即時監控。
 name: Uptime (external)
 
 on:
@@ -35,67 +45,97 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Check https://kbs0830.com/
+      - name: Check https://kbs0830.com/ and /api/v1
         id: probe
-        run: |
-          # 首頁要 200、內容要有網站名稱（Cloudflare 的錯誤頁也可能回 200 以外的碼，但保險起見也看內容）
-          # 間隔 20 秒試 3 次，偶發的網路抖動不算掛
-          for i in 1 2 3; do
-            code=$(curl -s -L --max-redirs 3 -o page.html -w "%{http_code}" -m 20 -A "kbs0830-uptime (+https://github.com/kbs0830/kbs0830)" https://kbs0830.com/ || true)
-            code=${code:-000} # 連線／DNS 失敗時 curl 自己就會印 000，這裡只補空值
-            if [ "$code" = "200" ] && grep -q "PINGWEI LI" page.html; then
-              echo "up=true" >> "$GITHUB_OUTPUT"; echo "OK ($code)"; exit 0
-            fi
-            # 維修模式（scripts/maintenance.ps1）是故意的 503，不算掛
-            if [ "$code" = "503" ] && grep -q "kbs0830-maintenance" page.html; then
-              echo "up=true" >> "$GITHUB_OUTPUT"; echo "maintenance mode (503)"; exit 0
-            fi
-            echo "try $i: HTTP $code"
-            [ "$i" -lt 3 ] && sleep 20
-          done
-          echo "up=false" >> "$GITHUB_OUTPUT"
-          echo "code=$code" >> "$GITHUB_OUTPUT"
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const SITE = "https://kbs0830.com";
+            const get = async (path) => {
+              try {
+                const res = await fetch(SITE + path, {
+                  headers: { "User-Agent": "kbs0830-uptime (+https://github.com/kbs0830/kbs0830)" },
+                  signal: AbortSignal.timeout(20_000),
+                });
+                return { code: res.status, failover: res.headers.get("x-failover") === "1", reason: res.headers.get("x-failover-reason") ?? "", body: await res.text() };
+              } catch {
+                return { code: 0, failover: false, reason: "", body: "" }; // 0＝連不上或 20 秒沒回
+              }
+            };
+            const judge = (page, api) => {
+              if ((page.code === 503 && page.body.includes("kbs0830-maintenance")) || page.reason === "maintenance") return "maintenance";
+              const pageOk = page.code === 200 && page.body.includes("PINGWEI LI");
+              if (pageOk && page.failover) return "failover";
+              const apiOk = api.code === 200 && !api.failover && api.body.includes("kbs0830.com public API");
+              return pageOk && apiOk ? "up" : "down";
+            };
+            // 間隔 20 秒試 3 次，偶發的網路抖動不算掛。先看頁面再看 API：API 失敗會讓備援 15 秒內不問原站，頁面的原因就看不準
+            let state, detail;
+            for (let i = 1; i <= 3; i++) {
+              const page = await get(`/?uptime=${Date.now()}`);
+              const api = await get("/api/v1");
+              state = judge(page, api);
+              detail = `首頁 HTTP ${page.code}${page.failover ? `（備援，原因 ${page.reason}）` : ""}、/api/v1 HTTP ${api.code}`;
+              core.info(`try ${i}: ${state}｜${detail}`);
+              if (state === "up" || state === "maintenance") break;
+              if (i < 3) await new Promise((r) => setTimeout(r, 20_000));
+            }
+            core.setOutput("state", state);
+            core.setOutput("detail", detail);
 
       - name: Open or close the uptime issue
         id: issue
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          UP: ${{ steps.probe.outputs.up }}
-          CODE: ${{ steps.probe.outputs.code }}
+          STATE: ${{ steps.probe.outputs.state }}
+          DETAIL: ${{ steps.probe.outputs.detail }}
         with:
           script: |
             const { owner, repo } = context.repo;
+            const state = process.env.STATE;
+            const TITLES = { down: "🔴 網站連不到（外部監控）", failover: "🟠 桌機離線，備援接手中（外部監控）" };
             const open = (await github.rest.issues.listForRepo({ owner, repo, state: "open", labels: "uptime", per_page: 1 })).data[0];
             const now = new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
-            if (process.env.UP === "true") {
+            if (state === "up" || state === "maintenance") {
               if (open) {
-                await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `✅ ${now} 恢復，外部連得到了。` });
+                const text = state === "up" ? "恢復，外部連得到桌機了。" : "進入維修模式（故意停的），先關掉這個告警。";
+                await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `✅ ${now} ${text}` });
                 await github.rest.issues.update({ owner, repo, issue_number: open.number, state: "closed" });
                 core.setOutput("changed", "recovered");
               }
               return;
             }
-            if (open) return; // 已經開過了，不重複通知
+            const title = TITLES[state] ?? TITLES.down;
+            const changed = state === "failover" ? "failover" : "down";
+            if (open) {
+              if (open.title === title) return; // 已經通知過，狀態沒變
+              await github.rest.issues.update({ owner, repo, issue_number: open.number, title });
+              await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `${now} 狀態變成：${title}\n${process.env.DETAIL}` });
+              core.setOutput("changed", changed);
+              return;
+            }
             // 第一次掛的時候標籤可能還不存在
             await github.rest.issues.createLabel({ owner, repo, name: "uptime", color: "d73a4a", description: "外部監控：網站連不到" }).catch(() => {});
             await github.rest.issues.create({
-              owner, repo,
-              title: "🔴 網站連不到（外部監控）",
+              owner, repo, title,
               labels: ["uptime"],
               body: [
-                `${now}（台灣時間）從 GitHub 雲端打 https://kbs0830.com/ 連續 3 次失敗（最後一次 HTTP ${process.env.CODE || "?"}）。`,
+                `${now}（台灣時間）從 GitHub 雲端連續檢查 3 次都不正常。最後一次：${process.env.DETAIL}。`,
                 "",
-                "可能原因：桌機停電／當機／斷網、Cloudflare Tunnel 斷線、Next.js 掛掉且 watchdog 沒救回來。",
+                state === "failover"
+                  ? "訪客現在看到的是備援的靜態頁（即時資料與送出的功能暫停），桌機要去看：停電／當機／斷網、Cloudflare Tunnel 斷線、Next.js 掛掉且 watchdog 沒救回來。"
+                  : "可能原因：桌機停電／當機／斷網、Cloudflare Tunnel 斷線、Next.js 掛掉且 watchdog 沒救回來，而且備援沒接手（還沒接上，或備份讀不到）。",
                 "- 530／1033：Tunnel 斷線（桌機上的 cloudflared）",
-                "- 502：Tunnel 在、但 Next.js 沒回應",
-                "- 000：DNS 或 Cloudflare 本身",
+                "- 502：Tunnel 在、但 Next.js 沒回應；內容是 backup unavailable 的話是備份讀不到（SAS）",
+                "- 首頁 200、/api/v1 不是 200：訪客看到的是 Cloudflare 快取，桌機其實沒回應",
+                "- 0：DNS 或 Cloudflare 本身，或 20 秒沒回",
                 "",
                 "恢復時這個 issue 會自動關掉。",
               ].join("\n"),
             });
-            core.setOutput("changed", "down");
+            core.setOutput("changed", changed);
 
       - name: Email otemon (optional)
         if: steps.issue.outputs.changed != ''
@@ -106,7 +146,11 @@ jobs:
           SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
         run: |
           if [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then echo "no SMTP secret, skip"; exit 0; fi
-          if [ "$CHANGED" = "down" ]; then subj="🔴 網站連不到（GitHub 外部監控）"; else subj="✅ 網站已恢復（GitHub 外部監控）"; fi
+          case "$CHANGED" in
+            down) subj="🔴 網站連不到（GitHub 外部監控）" ;;
+            failover) subj="🟠 桌機離線，備援接手中（GitHub 外部監控）" ;;
+            *) subj="✅ 網站已恢復（GitHub 外部監控）" ;;
+          esac
           printf 'From: %s\r\nTo: %s\r\nSubject: =?UTF-8?B?%s?=\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n%s\r\nhttps://github.com/%s/issues?q=label%%3Auptime\r\n' \
             "$SMTP_USER" "$SMTP_USER" "$(printf '[kbs0830] %s' "$subj" | base64 -w0)" "$subj" "$GITHUB_REPOSITORY" > mail.txt
           # 帳號密碼從標準輸入給 curl（-K -），不放在命令列；設定檔的引號字串裡 \ 跟 " 要跳脫。-m 30：連不上時不要卡到整個工作逾時
@@ -116,14 +160,18 @@ jobs:
 
       # 放在通知之後：徽章更新失敗不影響開 issue 與寄信
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: always() && steps.probe.outputs.up != ''
+        if: always() && steps.probe.outputs.state != ''
 
       - name: Update status badge (only when the state changes)
-        if: always() && steps.probe.outputs.up != ''
+        if: always() && steps.probe.outputs.state != ''
         env:
-          UP: ${{ steps.probe.outputs.up }}
+          STATE: ${{ steps.probe.outputs.state }}
         run: |
-          if [ "$UP" = "true" ]; then state=online; color="#2d5a8e"; else state=offline; color="#b3423a"; fi
+          case "$STATE" in
+            up | maintenance) state=online; color="#2d5a8e" ;;
+            failover) state=backup; color="#9a6b1f" ;;
+            *) state=offline; color="#b3423a" ;;
+          esac
           mkdir -p assets
           cat > assets/uptime.svg <<SVG
           <svg xmlns="http://www.w3.org/2000/svg" width="140" height="20" role="img" aria-label="kbs0830.com: $state">
