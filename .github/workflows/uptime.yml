@@ -13,6 +13,8 @@
 #   - 有設 repo secret ALERT_SMTP_USER／ALERT_SMTP_PASS（跟 .env.local 同一組 Gmail 應用程式密碼）的話，
 #     同時寄一封到 otemon（系統通知信箱）
 #
+# README 底部的狀態徽章是倉庫裡的 assets/uptime.svg（不靠 kbs0830.com 回應）：只有 online／offline 改變時才 commit。
+#
 # UA 帶 kbs0830-uptime：scripts/lib/raw-traffic.js 不把它算進流量統計。
 # GitHub 的排程不保證準時（尖峰可能晚幾分鐘到十幾分鐘），這是「桌機整個掛掉」的最後防線，不是秒級監控。
 name: Uptime (external)
@@ -24,6 +26,7 @@ on:
 
 permissions:
   issues: write
+  contents: write # 只用來更新 assets/uptime.svg
 
 concurrency:
   group: uptime
@@ -108,3 +111,35 @@ jobs:
             "$SMTP_USER" "$SMTP_USER" "$(printf '[kbs0830] %s' "$subj" | base64 -w0)" "$subj" "$GITHUB_REPOSITORY" > mail.txt
           curl -s --max-time 30 --url "smtps://smtp.gmail.com:465" --ssl-reqd --mail-from "$SMTP_USER" --mail-rcpt "$SMTP_USER" \
             --user "$SMTP_USER:$SMTP_PASS" --upload-file mail.txt && echo "sent"
+
+      # 放在通知之後：徽章更新失敗不影響開 issue 與寄信
+      - uses: actions/checkout@v4
+        if: always() && steps.probe.outputs.up != ''
+
+      - name: Update status badge (only when the state changes)
+        if: always() && steps.probe.outputs.up != ''
+        env:
+          UP: ${{ steps.probe.outputs.up }}
+        run: |
+          if [ "$UP" = "true" ]; then state=online; color="#2d5a8e"; else state=offline; color="#b3423a"; fi
+          mkdir -p assets
+          cat > assets/uptime.svg <<SVG
+          <svg xmlns="http://www.w3.org/2000/svg" width="140" height="20" role="img" aria-label="kbs0830.com: $state">
+          <title>kbs0830.com: $state</title>
+          <clipPath id="r"><rect width="140" height="20" rx="3"/></clipPath>
+          <g clip-path="url(#r)"><rect width="88" height="20" fill="#555"/><rect x="88" width="52" height="20" fill="$color"/></g>
+          <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+          <text x="44" y="14">kbs0830.com</text><text x="114" y="14">$state</text>
+          </g></svg>
+          SVG
+          git add assets/uptime.svg
+          if git diff --cached --quiet; then echo "state unchanged: $state"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ci: 網站狀態改為 $state" -- assets/uptime.svg
+          # 「最新文章」可能同時在推，被拒絕就 rebase 再試
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
