@@ -44,7 +44,8 @@ jobs:
           # 首頁要 200、內容要有網站名稱（Cloudflare 的錯誤頁也可能回 200 以外的碼，但保險起見也看內容）
           # 間隔 20 秒試 3 次，偶發的網路抖動不算掛
           for i in 1 2 3; do
-            code=$(curl -s -o page.html -w "%{http_code}" -m 20 -A "kbs0830-uptime (+https://github.com/kbs0830/kbs0830)" https://kbs0830.com/ || echo 000)
+            code=$(curl -s -o page.html -w "%{http_code}" -m 20 -A "kbs0830-uptime (+https://github.com/kbs0830/kbs0830)" https://kbs0830.com/ || true)
+            code=${code:-000} # 連線／DNS 失敗時 curl 自己就會印 000，這裡只補空值
             if [ "$code" = "200" ] && grep -q "PINGWEI LI" page.html; then
               echo "up=true" >> "$GITHUB_OUTPUT"; echo "OK ($code)"; exit 0
             fi
@@ -52,7 +53,8 @@ jobs:
             if [ "$code" = "503" ] && grep -q "kbs0830-maintenance" page.html; then
               echo "up=true" >> "$GITHUB_OUTPUT"; echo "maintenance mode (503)"; exit 0
             fi
-            echo "try $i: HTTP $code"; sleep 20
+            echo "try $i: HTTP $code"
+            [ "$i" -lt 3 ] && sleep 20
           done
           echo "up=false" >> "$GITHUB_OUTPUT"
           echo "code=$code" >> "$GITHUB_OUTPUT"
@@ -97,12 +99,12 @@ jobs:
             core.setOutput("changed", "down");
 
       - name: Email otemon (optional)
-        if: steps.issue.outputs.changed != '' && env.SMTP_USER != ''
+        if: steps.issue.outputs.changed != '' && env.SMTP_USER != '' && env.SMTP_PASS != ''
         env:
           CHANGED: ${{ steps.issue.outputs.changed }}
         run: |
           if [ "$CHANGED" = "down" ]; then subj="🔴 網站連不到（GitHub 外部監控）"; else subj="✅ 網站已恢復（GitHub 外部監控）"; fi
           printf 'From: %s\r\nTo: %s\r\nSubject: =?UTF-8?B?%s?=\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n%s\r\nhttps://github.com/%s/issues?q=label%%3Auptime\r\n' \
             "$SMTP_USER" "$SMTP_USER" "$(printf '[kbs0830] %s' "$subj" | base64 -w0)" "$subj" "$GITHUB_REPOSITORY" > mail.txt
-          curl -s --url "smtps://smtp.gmail.com:465" --ssl-reqd --mail-from "$SMTP_USER" --mail-rcpt "$SMTP_USER" \
+          curl -s --max-time 30 --url "smtps://smtp.gmail.com:465" --ssl-reqd --mail-from "$SMTP_USER" --mail-rcpt "$SMTP_USER" \
             --user "$SMTP_USER:$SMTP_PASS" --upload-file mail.txt && echo "sent"
