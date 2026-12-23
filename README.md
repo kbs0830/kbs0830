@@ -23,7 +23,7 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 在高雄和福岡之間來回，順手做的超過 50 個小工具，免費、不用登入：
 
-- [日幣換匯比價](https://kbs0830.com/tools/jpy)：台銀、玉山、兆豐、永豐、華南今天誰最划算
+- [日幣換匯比價](https://kbs0830.com/tools/jpy)：台銀、玉山、兆豐、永豐今天誰最划算
 - [日本天氣與穿搭](https://kbs0830.com/tools/japan-weather)：日本 20 個以上城市現在幾度、該穿什麼
 - [機場距離・抵達時間](https://kbs0830.com/tools/airport-distance)：從機場到市區要多久
 
