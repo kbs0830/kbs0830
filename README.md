@@ -14,8 +14,9 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 - 就讀　國立高科大 智慧商務系 · 三年級
 - 所在　高雄 🇹🇼 ⇄ 福岡 🇯🇵
 - 專長　AI × Web
-- 工具　Claude Code
+- 工具　Claude Code、Gemini
 - 日語　N5 学習中
+- 資格　丙級電腦硬體裝修
 - 興趣　交通運輸 · 鐵道
 
 ## 旅行小工具 · Tools
@@ -38,9 +39,9 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 </p>
 
 - **AI · 機器学習**　Python、YOLOv8、ONNX Runtime、TensorFlow.js、Gemini API、OpenCV
-- **後端 · バックエンド**　FastAPI、Flask、REST API 設計、Google Sheets API
-- **前端 · フロントエンド**　Next.js、React、TypeScript、Tailwind CSS、Three.js / React Three Fiber
-- **工具 · 開発環境**　Git、Jetson Nano、Raspberry Pi、Arduino、丙級電腦硬體裝修
+- **後端 · バックエンド**　FastAPI、Flask、Rust、REST API 設計、SQLite、Google Sheets API
+- **前端 · フロントエンド**　Next.js、React、TypeScript、Tailwind CSS、Three.js / React Three Fiber、WebAssembly
+- **工具 · 開発環境**　Git、GitHub Actions、Cloudflare Tunnel、Playwright、Jetson Nano、Raspberry Pi、Arduino
 
 ## 製作物 · Projects
 
@@ -70,11 +71,14 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
       <a href="https://kbs0830.com/tools"><img src="assets/tools.png" alt="台日旅行與生活小工具" width="100%" /></a>
       <sub>日幣換匯比價、日本天氣穿搭、機場距離等超過 50 個台日旅行小工具，免登入</sub>
     </td>
-    <td width="50%" valign="middle" align="center">
-      <a href="https://kbs0830.com/#portfolio">其他作品與課程專題 →</a>
+    <td width="50%" valign="top">
+      <a href="https://kbs0830.com/projects/signalforge"><img src="assets/signalforge.png" alt="SignalForge：邊緣運算智慧號誌" width="100%" /></a>
+      <sub>用 Rust 寫的邊緣運算智慧紅綠燈，小組課程專題</sub>
     </td>
   </tr>
 </table>
+
+→ [其他作品與課程專題](https://kbs0830.com/#portfolio)
 
 ## 最近寫的 · Writing
 
