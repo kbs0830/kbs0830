@@ -47,7 +47,7 @@ jobs:
           # 首頁要 200、內容要有網站名稱（Cloudflare 的錯誤頁也可能回 200 以外的碼，但保險起見也看內容）
           # 間隔 20 秒試 3 次，偶發的網路抖動不算掛
           for i in 1 2 3; do
-            code=$(curl -s -o page.html -w "%{http_code}" -m 20 -A "kbs0830-uptime (+https://github.com/kbs0830/kbs0830)" https://kbs0830.com/ || true)
+            code=$(curl -s -L --max-redirs 3 -o page.html -w "%{http_code}" -m 20 -A "kbs0830-uptime (+https://github.com/kbs0830/kbs0830)" https://kbs0830.com/ || true)
             code=${code:-000} # 連線／DNS 失敗時 curl 自己就會印 000，這裡只補空值
             if [ "$code" = "200" ] && grep -q "PINGWEI LI" page.html; then
               echo "up=true" >> "$GITHUB_OUTPUT"; echo "OK ($code)"; exit 0
