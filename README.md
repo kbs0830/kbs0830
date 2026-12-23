@@ -1,4 +1,4 @@
-<a href="https://kbs0830.com"><img src="assets/home.png" alt="PINGWEI LI — AI Engineer · Web Developer · Kaohsiung ⇄ Fukuoka" width="100%" /></a>
+<a href="https://kbs0830.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png" /><img src="assets/home.png" alt="PINGWEI LI — AI Engineer · Web Developer · Kaohsiung ⇄ Fukuoka" width="100%" /></picture></a>
 
 高雄出身的學生開發者，專注於 AI 工具應用與網頁開發。<br>
 就讀國立高科大智慧商務系，使用 Claude & Gemini 打造 AI × Web 專案。
@@ -45,38 +45,14 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 ## 製作物 · Projects
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/kbs0830-web"><img src="assets/kbs0830-web.png" alt="個人網站 kbs0830.com：部署停站 5～40 秒縮到 1～2 秒" width="100%" /></a>
-      <sub>自架在桌機、經 Cloudflare Tunnel 對外的個人網站<br>Self-hosted personal website</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/fr24-receiver"><img src="assets/fr24-receiver.png" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則" width="100%" /></a>
-      <sub>樹莓派＋SDR 電視棒接收飛機的 ADS-B 訊號，即時狀態接到網站上<br>Home ADS-B flight receiver</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/election-map"><img src="assets/election-map.png" alt="台灣選舉地圖：細到 368 個鄉鎮市區" width="100%" /></a>
-      <sub>中選會開放資料做成的互動地圖，細到 368 個鄉鎮市區<br>Interactive Taiwan election map</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/auto-following-robot"><img src="assets/auto-following-robot.png" alt="自動跟隨機器人：2024 全國專題競賽動力機械群佳作" width="100%" /></a>
-      <sub>Jetson Nano＋YOLOv8 即時追蹤，2024 全國專題競賽佳作<br>Person-following robot with YOLOv8</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://kbs0830.com/tools"><img src="assets/tools.png" alt="台日旅行與生活小工具" width="100%" /></a>
-      <sub>日幣換匯比價、日本天氣穿搭、機場距離等超過 50 個台日旅行小工具，免登入<br>Free travel tools for Taiwan and Japan</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://kbs0830.com/projects/signalforge"><img src="assets/signalforge.png" alt="SignalForge：邊緣運算智慧號誌" width="100%" /></a>
-      <sub>用 Rust 寫的邊緣運算智慧紅綠燈，小組課程專題<br>Smart traffic signals written in Rust</sub>
-    </td>
-  </tr>
-</table>
+<p>
+  <a href="https://kbs0830.com/projects/kbs0830-web"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kbs0830-web-dark.png" /><img src="assets/kbs0830-web.png" alt="個人網站 kbs0830.com：部署停站 5～40 秒縮到 1～2 秒。自架在桌機、經 Cloudflare Tunnel 對外的個人網站。Self-hosted personal website" width="400" vspace="4" /></picture></a>
+  <a href="https://kbs0830.com/projects/fr24-receiver"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/fr24-receiver-dark.png" /><img src="assets/fr24-receiver.png" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則。樹莓派＋SDR 電視棒接收飛機的 ADS-B 訊號，即時狀態接到網站上。Home ADS-B flight receiver" width="400" vspace="4" /></picture></a>
+  <a href="https://kbs0830.com/projects/election-map"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/election-map-dark.png" /><img src="assets/election-map.png" alt="台灣選舉地圖：細到 368 個鄉鎮市區。中選會開放資料做成的互動地圖，細到 368 個鄉鎮市區。Interactive Taiwan election map" width="400" vspace="4" /></picture></a>
+  <a href="https://kbs0830.com/projects/auto-following-robot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/auto-following-robot-dark.png" /><img src="assets/auto-following-robot.png" alt="自動跟隨機器人：2024 全國專題競賽動力機械群佳作。Jetson Nano＋YOLOv8 即時追蹤，2024 全國專題競賽佳作。Person-following robot with YOLOv8" width="400" vspace="4" /></picture></a>
+  <a href="https://kbs0830.com/tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.png" /><img src="assets/tools.png" alt="台日旅行與生活小工具。日幣換匯比價、日本天氣穿搭、機場距離等超過 50 個台日旅行小工具，免登入。Free travel tools for Taiwan and Japan" width="400" vspace="4" /></picture></a>
+  <a href="https://kbs0830.com/projects/signalforge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/signalforge-dark.png" /><img src="assets/signalforge.png" alt="SignalForge：邊緣運算智慧號誌。用 Rust 寫的邊緣運算智慧紅綠燈，小組課程專題。Smart traffic signals written in Rust" width="400" vspace="4" /></picture></a>
+</p>
 
 → [其他作品與課程專題](https://kbs0830.com/#portfolio)
 

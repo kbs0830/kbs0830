@@ -12,6 +12,7 @@
 
 ## 自動化（不可破壞）
 - README 的 `<!-- BLOG-POST-LIST:START -->`～`END` 由 `blog-posts.yml` 覆寫：標記不要改，中間不手改。改腳本後跑 `node --test .github/scripts/`。
+- 換了 `assets/*.png` 就跑 `python .github/scripts/dark-cards.py` 重做深色版（`*-dark.png` 不手改）。
 - `assets/uptime.svg` 由 `uptime.yml` 產生：要改樣式改 workflow。
 - `uptime.yml` 放在這個公開 repo，是因為私人 repo 的 Actions 分鐘不夠，而且要從外部監控自架桌機。
 
