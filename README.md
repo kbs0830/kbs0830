@@ -33,8 +33,8 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=dark&perline=12" />
-    <img src="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=light&perline=12" alt="Python, FastAPI, Flask, OpenCV, Next.js, React, TypeScript, Tailwind CSS, Three.js, Raspberry Pi, Arduino, Git" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=dark&perline=6" />
+    <img src="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=light&perline=6" alt="Python, FastAPI, Flask, OpenCV, Next.js, React, TypeScript, Tailwind CSS, Three.js, Raspberry Pi, Arduino, Git" />
   </picture>
 </p>
 
@@ -49,31 +49,31 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
   <tr>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/projects/kbs0830-web"><img src="assets/kbs0830-web.png" alt="個人網站 kbs0830.com：部署停站 5～40 秒縮到 1～2 秒" width="100%" /></a>
-      <sub>自架在桌機、經 Cloudflare Tunnel 對外的個人網站</sub>
+      <sub>自架在桌機、經 Cloudflare Tunnel 對外的個人網站<br>Self-hosted personal website</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/projects/fr24-receiver"><img src="assets/fr24-receiver.png" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則" width="100%" /></a>
-      <sub>樹莓派＋SDR 電視棒接收飛機的 ADS-B 訊號，即時狀態接到網站上</sub>
+      <sub>樹莓派＋SDR 電視棒接收飛機的 ADS-B 訊號，即時狀態接到網站上<br>Home ADS-B flight receiver</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/projects/election-map"><img src="assets/election-map.png" alt="台灣選舉地圖：細到 368 個鄉鎮市區" width="100%" /></a>
-      <sub>中選會開放資料做成的互動地圖，細到 368 個鄉鎮市區</sub>
+      <sub>中選會開放資料做成的互動地圖，細到 368 個鄉鎮市區<br>Interactive Taiwan election map</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/projects/auto-following-robot"><img src="assets/auto-following-robot.png" alt="自動跟隨機器人：2024 全國專題競賽動力機械群佳作" width="100%" /></a>
-      <sub>Jetson Nano＋YOLOv8 即時追蹤，2024 全國專題競賽佳作</sub>
+      <sub>Jetson Nano＋YOLOv8 即時追蹤，2024 全國專題競賽佳作<br>Person-following robot with YOLOv8</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/tools"><img src="assets/tools.png" alt="台日旅行與生活小工具" width="100%" /></a>
-      <sub>日幣換匯比價、日本天氣穿搭、機場距離等超過 50 個台日旅行小工具，免登入</sub>
+      <sub>日幣換匯比價、日本天氣穿搭、機場距離等超過 50 個台日旅行小工具，免登入<br>Free travel tools for Taiwan and Japan</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://kbs0830.com/projects/signalforge"><img src="assets/signalforge.png" alt="SignalForge：邊緣運算智慧號誌" width="100%" /></a>
-      <sub>用 Rust 寫的邊緣運算智慧紅綠燈，小組課程專題</sub>
+      <sub>用 Rust 寫的邊緣運算智慧紅綠燈，小組課程專題<br>Smart traffic signals written in Rust</sub>
     </td>
   </tr>
 </table>
@@ -96,7 +96,7 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 歡迎合作、技術交流，或單純閒聊。
 
-- Email　otemon.pcwork@gmail.com
+- Email　[otemon.pcwork@gmail.com](mailto:otemon.pcwork@gmail.com)
 - Instagram　[@pingwei_0830](https://www.instagram.com/pingwei_0830/)
 
 <br>
