@@ -6,6 +6,11 @@
 # watchdog 跑在桌機上：停電、整台當機、斷網時它也跟著停，沒人知道網站掛了。
 # 這個 workflow 跑在 GitHub 的雲端機器（ubuntu-latest，不是桌機的 self-hosted runner），每 10 分鐘從外面打一次網站。
 #
+# 探測策略（同時防 Cloudflare 首頁長快取與 Failover 200 誤判）：
+#   1. 打 https://kbs0830.com/：確認 HTTP 200、含 PINGWEI LI、且回應標頭不含 X-Failover: 1
+#      （維修模式 scripts/maintenance.ps1 的 503 + kbs0830-maintenance 視為刻意維護，不算掛）
+#   2. 打繞過邊緣快取的 https://kbs0830.com/api/v1：確認來源桌機真實回應 HTTP 200 且含 "kbs0830.com public API"
+#
 # 通知方式（不需要任何 secret 就能用）：
 #   - 連不到 → 開一個標籤 uptime 的 issue「🔴 網站連不到」，GitHub 會寄信通知 repo 擁有者
 #   - 恢復 → 在 issue 留言「✅ 恢復」並關掉
@@ -36,31 +41,51 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # secret 不能直接寫在 if 裡，放 job 層 env 再判斷有沒有設
-    env:
-      SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
-      SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
     steps:
-      - name: Check https://kbs0830.com/
+      - name: Check https://kbs0830.com/ and /api/v1
         id: probe
         run: |
-          # 首頁要 200、內容要有網站名稱（Cloudflare 的錯誤頁也可能回 200 以外的碼，但保險起見也看內容）
+          UA="kbs0830-uptime (+https://github.com/kbs0830/kbs0830)"
+          reason="home_failed"
+          last_code="000"
           # 間隔 20 秒試 3 次，偶發的網路抖動不算掛
           for i in 1 2 3; do
-            code=$(curl -s -L --max-redirs 3 -o page.html -w "%{http_code}" -m 20 -A "kbs0830-uptime (+https://github.com/kbs0830/kbs0830)" https://kbs0830.com/ || true)
-            code=${code:-000} # 連線／DNS 失敗時 curl 自己就會印 000，這裡只補空值
-            if [ "$code" = "200" ] && grep -q "PINGWEI LI" page.html; then
-              echo "up=true" >> "$GITHUB_OUTPUT"; echo "OK ($code)"; exit 0
-            fi
+            rm -f headers.txt page.html api.json
+            code=$(curl -s -L --max-redirs 3 -D headers.txt -o page.html -w "%{http_code}" -m 20 -A "$UA" https://kbs0830.com/ || true)
+            code=${code:-000}
+            last_code="$code"
+
             # 維修模式（scripts/maintenance.ps1）是故意的 503，不算掛
             if [ "$code" = "503" ] && grep -q "kbs0830-maintenance" page.html; then
               echo "up=true" >> "$GITHUB_OUTPUT"; echo "maintenance mode (503)"; exit 0
             fi
-            echo "try $i: HTTP $code"
+
+            if [ "$code" = "200" ] && grep -q "PINGWEI LI" page.html; then
+              # Cloudflare Worker Failover 會回傳 HTTP 200 並帶 X-Failover: 1，代表來源桌機已離線
+              if grep -qi "^x-failover:[[:space:]]*1" headers.txt; then
+                reason="failover"
+                echo "try $i: HTTP 200 (X-Failover: 1 — origin down, served by failover)"
+              else
+                # 再打一次 Cloudflare 不快取的 /api/v1，避免首頁長快取掩蓋 Tunnel／桌機斷線
+                api_code=$(curl -s -o api.json -w "%{http_code}" -m 20 -A "$UA" https://kbs0830.com/api/v1 || true)
+                api_code=${api_code:-000}
+                if [ "$api_code" = "200" ] && grep -q "kbs0830.com public API" api.json; then
+                  echo "up=true" >> "$GITHUB_OUTPUT"; echo "OK (home=$code, api=$api_code)"; exit 0
+                fi
+                reason="api_failed"
+                last_code="$api_code"
+                echo "try $i: home=200 (cached) but /api/v1 HTTP $api_code"
+              fi
+            else
+              reason="home_failed"
+              echo "try $i: home HTTP $code"
+            fi
+
             [ "$i" -lt 3 ] && sleep 20
           done
           echo "up=false" >> "$GITHUB_OUTPUT"
-          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "code=$last_code" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
 
       - name: Open or close the uptime issue
         id: issue
@@ -68,6 +93,7 @@ jobs:
         env:
           UP: ${{ steps.probe.outputs.up }}
           CODE: ${{ steps.probe.outputs.code }}
+          REASON: ${{ steps.probe.outputs.reason }}
         with:
           script: |
             const { owner, repo } = context.repo;
@@ -75,7 +101,7 @@ jobs:
             const now = new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
             if (process.env.UP === "true") {
               if (open) {
-                await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `✅ ${now} 恢復，外部連得到了。` });
+                await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `✅ ${now} 恢復，外部連得到了（首頁與 /api/v1 皆正常）。` });
                 await github.rest.issues.update({ owner, repo, issue_number: open.number, state: "closed" });
                 core.setOutput("changed", "recovered");
               }
@@ -84,33 +110,53 @@ jobs:
             if (open) return; // 已經開過了，不重複通知
             // 第一次掛的時候標籤可能還不存在
             await github.rest.issues.createLabel({ owner, repo, name: "uptime", color: "d73a4a", description: "外部監控：網站連不到" }).catch(() => {});
+            const reason = process.env.REASON || "home_failed";
+            const summary =
+              reason === "failover"
+                ? `${now}（台灣時間）從 GitHub 雲端連 https://kbs0830.com/ 連續 3 次命中備援標頭（\`X-Failover: 1\`），來源桌機可能已離線。`
+                : reason === "api_failed"
+                  ? `${now}（台灣時間）首頁回 200（可能為 Cloudflare 快取），但繞過快取的 https://kbs0830.com/api/v1 連續 3 次失敗（最後一次 HTTP ${process.env.CODE || "?"}）。`
+                  : `${now}（台灣時間）從 GitHub 雲端打 https://kbs0830.com/ 連續 3 次失敗（最後一次 HTTP ${process.env.CODE || "?"}）。`;
             await github.rest.issues.create({
               owner, repo,
               title: "🔴 網站連不到（外部監控）",
               labels: ["uptime"],
               body: [
-                `${now}（台灣時間）從 GitHub 雲端打 https://kbs0830.com/ 連續 3 次失敗（最後一次 HTTP ${process.env.CODE || "?"}）。`,
+                summary,
                 "",
                 "可能原因：桌機停電／當機／斷網、Cloudflare Tunnel 斷線、Next.js 掛掉且 watchdog 沒救回來。",
                 "- 530／1033：Tunnel 斷線（桌機上的 cloudflared）",
                 "- 502：Tunnel 在、但 Next.js 沒回應",
                 "- 000：DNS 或 Cloudflare 本身",
+                "- X-Failover: 1：來源主機離線，目前由備援靜態站接手",
                 "",
                 "恢復時這個 issue 會自動關掉。",
               ].join("\n"),
             });
             core.setOutput("changed", "down");
 
+      # 機密嚴格收斂在寄信 step 層級，並透過 stdin (-K -) 傳給 curl，避免出現在 job 全域環境或行程參數列
       - name: Email otemon (optional)
-        if: steps.issue.outputs.changed != '' && env.SMTP_USER != '' && env.SMTP_PASS != ''
+        if: steps.issue.outputs.changed != ''
         env:
           CHANGED: ${{ steps.issue.outputs.changed }}
+          SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
         run: |
+          if [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then
+            echo "SMTP secrets not set, skipping email"
+            exit 0
+          fi
           if [ "$CHANGED" = "down" ]; then subj="🔴 網站連不到（GitHub 外部監控）"; else subj="✅ 網站已恢復（GitHub 外部監控）"; fi
           printf 'From: %s\r\nTo: %s\r\nSubject: =?UTF-8?B?%s?=\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n%s\r\nhttps://github.com/%s/issues?q=label%%3Auptime\r\n' \
             "$SMTP_USER" "$SMTP_USER" "$(printf '[kbs0830] %s' "$subj" | base64 -w0)" "$subj" "$GITHUB_REPOSITORY" > mail.txt
-          curl -s --max-time 30 --url "smtps://smtp.gmail.com:465" --ssl-reqd --mail-from "$SMTP_USER" --mail-rcpt "$SMTP_USER" \
-            --user "$SMTP_USER:$SMTP_PASS" --upload-file mail.txt && echo "sent"
+          # 以 curl config 格式經由 stdin 傳遞憑證，避免 --user 出現在 /proc/*/cmdline
+          esc_user=$(printf '%s' "$SMTP_USER" | sed 's/\\/\\\\/g; s/"/\\"/g')
+          esc_pass=$(printf '%s' "$SMTP_PASS" | sed 's/\\/\\\\/g; s/"/\\"/g')
+          printf 'user = "%s:%s"\n' "$esc_user" "$esc_pass" | \
+            curl -s --max-time 30 --url "smtps://smtp.gmail.com:465" --ssl-reqd \
+              --mail-from "$SMTP_USER" --mail-rcpt "$SMTP_USER" \
+              -K - --upload-file mail.txt && echo "sent"
 
       # 放在通知之後：徽章更新失敗不影響開 issue 與寄信
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

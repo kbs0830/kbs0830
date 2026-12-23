@@ -19,10 +19,20 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # 1.9.8
-        with:
-          feed_list: "https://kbs0830.com/feed.xml"
-          max_post_count: 5
-          commit_message: "docs: 更新最新文章"
-          # 不要每 50 天自動塞一個空 commit；文章更新本身就會讓 repo 保持活躍
-          enable_keepalive: false
+
+      - name: Sync latest 5 posts from feed.xml
+        run: node scripts/update-blog-posts.mjs
+
+      - name: Commit and push if README changed
+        run: |
+          git add README.md
+          if git diff --cached --quiet; then echo "no new posts"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: 更新最新文章" -- README.md
+          # uptime.yml 可能同時在推 assets/uptime.svg，被拒絕就 rebase 再試
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
