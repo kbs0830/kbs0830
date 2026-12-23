@@ -36,10 +36,6 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    # secret 不能直接寫在 if 裡，放 job 層 env 再判斷有沒有設
-    env:
-      SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
-      SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
     steps:
       - name: Check https://kbs0830.com/
         id: probe
@@ -102,15 +98,21 @@ jobs:
             core.setOutput("changed", "down");
 
       - name: Email otemon (optional)
-        if: steps.issue.outputs.changed != '' && env.SMTP_USER != '' && env.SMTP_PASS != ''
+        if: steps.issue.outputs.changed != ''
+        # SMTP secret 只給這一步；沒設就在腳本裡直接略過（secret 不能直接寫在 if 裡）
         env:
           CHANGED: ${{ steps.issue.outputs.changed }}
+          SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
         run: |
+          if [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASS" ]; then echo "no SMTP secret, skip"; exit 0; fi
           if [ "$CHANGED" = "down" ]; then subj="🔴 網站連不到（GitHub 外部監控）"; else subj="✅ 網站已恢復（GitHub 外部監控）"; fi
           printf 'From: %s\r\nTo: %s\r\nSubject: =?UTF-8?B?%s?=\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n%s\r\nhttps://github.com/%s/issues?q=label%%3Auptime\r\n' \
             "$SMTP_USER" "$SMTP_USER" "$(printf '[kbs0830] %s' "$subj" | base64 -w0)" "$subj" "$GITHUB_REPOSITORY" > mail.txt
-          curl -s --max-time 30 --url "smtps://smtp.gmail.com:465" --ssl-reqd --mail-from "$SMTP_USER" --mail-rcpt "$SMTP_USER" \
-            --user "$SMTP_USER:$SMTP_PASS" --upload-file mail.txt && echo "sent"
+          # 帳號密碼從標準輸入給 curl（-K -），不放在命令列；設定檔的引號字串裡 \ 跟 " 要跳脫。-m 30：連不上時不要卡到整個工作逾時
+          cred="$SMTP_USER:$SMTP_PASS"; cred=${cred//\\/\\\\}; cred=${cred//\"/\\\"}
+          printf 'user = "%s"\n' "$cred" | curl -s -m 30 -K - --url "smtps://smtp.gmail.com:465" --ssl-reqd \
+            --mail-from "$SMTP_USER" --mail-rcpt "$SMTP_USER" --upload-file mail.txt && echo "sent"
 
       # 放在通知之後：徽章更新失敗不影響開 issue 與寄信
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
