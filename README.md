@@ -59,11 +59,11 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [鐵路封閉了，誰先走？第一版沒過關，換題目重測才做成遊戲](https://kbs0830.com/blog/train-dispatch-blocked-track-retest)
-- [在瀏覽器裡做虛擬風洞：先把標準寫死，再看算得準不準](https://kbs0830.com/blog/wind-tunnel-webgpu-pass-bar-first)
-- [自己寫一個只能訂閱的 MQTT broker：HTTP 每 2 秒輪詢 vs MQTT 實測](https://kbs0830.com/blog/mqtt-over-websocket-own-broker-http-polling-vs-mqtt)
-- [把雷達變成 3D：three.js 畫真實高度、5 分鐘立體尾跡，沒有 WebGL 就退回 2D](https://kbs0830.com/blog/radar-3d-three-js-trails-real-altitude)
-- [Next 16 build 警告「tracing of the whole project」：動態路徑讓 Turbopack 把整個專案打包，5 行註解解決](https://kbs0830.com/blog/build-warning-turbopack-ignore)
+- [把網站的前門從 Node 換成 Rust：先證明 138 項行為一樣，再換](https://kbs0830.com/blog/rust-front-door-same-behaviour-138-checks)
+- [中文標題混了兩種字型：改用思源宋體、霞鶩文楷，手機不多下載內文字型](https://kbs0830.com/blog/chinese-webfonts-by-page-type)
+- [選舉地圖加了得票消長、縣市六角格，手機下載量從 137 KB 降到 65 KB](https://kbs0830.com/blog/election-map-swing-hex-county-split)
+- [3D 圖不能只靠拖曳：四張圖補上視角按鈕（WCAG 2.2 的 2.5.7）](https://kbs0830.com/blog/3d-view-buttons-dragging-alternative)
+- [機殼風扇怎麼裝比較涼？算了三種裝法，但有一題沒過標準](https://kbs0830.com/blog/case-cooling-three-fan-layouts-failed-check)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
