@@ -1,4 +1,4 @@
-<a href="https://kbs0830.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png" /><img src="assets/home.png" alt="PINGWEI LI — AI Engineer · Web Developer · Kaohsiung ⇄ Fukuoka" width="100%" /></picture></a>
+<a href="https://kbs0830.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png" /><img src="assets/home.png" alt="PINGWEI LI — Student Developer · Transport × Web · Kaohsiung ⇄ Fukuoka" width="100%" /></picture></a>
 
 高雄的學生開發者，把交通資料做成可以操作的網頁。<br>
 就讀國立高雄科技大學智慧商務系，網站和飛機雷達都是自己架的。
