@@ -1,9 +1,9 @@
 <a href="https://kbs0830.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png" /><img src="assets/home.png" alt="PINGWEI LI — AI Engineer · Web Developer · Kaohsiung ⇄ Fukuoka" width="100%" /></picture></a>
 
-高雄出身的學生開發者，專注於 AI 工具應用與網頁開發。<br>
-就讀國立高科大智慧商務系，使用 Claude & Gemini 打造 AI × Web 專案。
+高雄的學生開發者，把交通資料做成可以操作的網頁。<br>
+就讀國立高雄科技大學智慧商務系，網站和飛機雷達都是自己架的。
 
-Student developer from Kaohsiung, Taiwan — building with AI and the web.
+Student developer from Kaohsiung, Taiwan. I turn transport data into web pages you can explore, and I host the site and an aircraft radar myself.
 
 [kbs0830.com](https://kbs0830.com) · [履歷 · Resume](https://kbs0830.com/resume) · [部落格 · Blog](https://kbs0830.com/blog)
 
@@ -13,7 +13,7 @@ Student developer from Kaohsiung, Taiwan — building with AI and the web.
 
 - 就讀　國立高科大 智慧商務系 · 三年級
 - 所在　高雄 🇹🇼 ⇄ 福岡 🇯🇵
-- 專長　AI × Web
+- 專長　交通資料 · 網頁 · 自架伺服器
 - 工具　Claude Code、Gemini
 - 日語　N5 学習中
 - 資格　丙級電腦硬體裝修
