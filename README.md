@@ -54,6 +54,8 @@ Student developer from Kaohsiung, Taiwan. I turn transport data into web pages y
   <a href="https://kbs0830.com/projects/signalforge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/signalforge-dark.png" /><img src="assets/signalforge.png" alt="SignalForge：邊緣運算智慧號誌。用 Rust 寫的邊緣運算智慧紅綠燈，小組課程專題。Smart traffic signals written in Rust" width="400" vspace="4" /></picture></a>
 </p>
 
+- [街道斷面](https://traffic.kbs0830.com/street)：拖一拖車道和人行道的寬度，看一條路能載多少人、過馬路要幾秒
+
 → [其他作品與課程專題](https://kbs0830.com/#portfolio)
 
 ## 最近寫的 · Writing
