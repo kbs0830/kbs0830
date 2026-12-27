@@ -61,11 +61,11 @@ Student developer from Kaohsiung, Taiwan. I turn transport data into web pages y
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
+- [新版上線後出錯，讓網站自己退回舊版：難的是不要亂退](https://kbs0830.com/blog/auto-rollback-bake-period)
+- [三小時搭火車到得了幾站：高鐵的好處，要搭得夠久才看得出來](https://kbs0830.com/blog/rail-reach-three-hours-by-train)
 - [一個問答請求花了 25 秒：時間去哪了](https://kbs0830.com/blog/where-did-25-seconds-go)
 - [量完決定不改：監控腳本搬去 Rust、瀏覽器裡跑資料庫](https://kbs0830.com/blog/measured-and-did-not-switch-watchdog-duckdb)
 - [Rust 執行檔壞掉怎麼辦：三種壞法，三種退法](https://kbs0830.com/blog/rust-binary-broken-fallback-to-node)
-- [每日備份改用 Rust：新舊要能互相解開，沒過就同一次改跑舊版](https://kbs0830.com/blog/rust-daily-backup-compatible-format)
-- [雷達畫面不再每 2 秒去問：Rust 前門直接把資料推給瀏覽器](https://kbs0830.com/blog/radar-live-stream-rust-sse)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
