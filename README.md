@@ -61,11 +61,11 @@ Student developer from Kaohsiung, Taiwan. I turn transport data into web pages y
 ## 最近寫的 · Writing
 
 <!-- BLOG-POST-LIST:START -->
+- [台版 S24+ 連上 5G SA 了：三星說不支援，我刷了兩次](https://kbs0830.com/blog/galaxy-s24-plus-5g-sa)
+- [日本旅遊預算用官方數字抓：換城市總額為什麼不變、機票為什麼空白](https://kbs0830.com/blog/japan-trip-budget-official-data)
+- [把 Windows 11 工作列換成 Smooth：先驗檔案，試用五小時才換](https://kbs0830.com/blog/smooth-windows-11-taskbar-replacement)
+- [滑鼠只是滑過連結，資料就送出去了](https://kbs0830.com/blog/speculation-rules-hover-sends-url)
 - [台鐵晚 10 分，高鐵還趕不趕得上：看你在哪一站轉](https://kbs0830.com/blog/tra-late-thsr-connection-risk)
-- [新版上線後出錯，讓網站自己退回舊版：難的是不要亂退](https://kbs0830.com/blog/auto-rollback-bake-period)
-- [三小時搭火車到得了幾站：高鐵的好處，要搭得夠久才看得出來](https://kbs0830.com/blog/rail-reach-three-hours-by-train)
-- [一個問答請求花了 25 秒：時間去哪了](https://kbs0830.com/blog/where-did-25-seconds-go)
-- [量完決定不改：監控腳本搬去 Rust、瀏覽器裡跑資料庫](https://kbs0830.com/blog/measured-and-did-not-switch-watchdog-duckdb)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
