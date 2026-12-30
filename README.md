@@ -21,20 +21,20 @@ Student developer from Kaohsiung, Taiwan. I turn transport data into web pages y
 
 ## 旅行小工具 · Tools
 
-在高雄和福岡之間來回，順手做的超過 50 個小工具，免費、不用登入：
+在高雄和福岡之間來回，順手做的超過 60 個小工具，免費、不用登入：
 
 - [日幣換匯比價](https://kbs0830.com/tools/jpy)：台銀、玉山、兆豐、永豐今天誰最划算
 - [日本天氣與穿搭](https://kbs0830.com/tools/japan-weather)：日本 20 個以上城市現在幾度、該穿什麼
-- [機場距離・抵達時間](https://kbs0830.com/tools/airport-distance)：從機場到市區要多久
+- [機場距離・抵達時間](https://traffic.kbs0830.com/air/airport-distance)：從機場到市區要多久
 
-→ [全部工具](https://kbs0830.com/tools)
+→ [全部工具](https://kbs0830.com/tools) · [交通與飛機工具](https://traffic.kbs0830.com/explore)
 
 ## 技能 · Skills
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=dark&perline=6" />
-    <img src="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=light&perline=6" alt="Python, FastAPI, Flask, OpenCV, Next.js, React, TypeScript, Tailwind CSS, Three.js, Raspberry Pi, Arduino, Git" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Crust%2Cwasm%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=dark&perline=7" />
+    <img src="https://skillicons.dev/icons?i=py%2Cfastapi%2Cflask%2Copencv%2Crust%2Cwasm%2Cnextjs%2Creact%2Cts%2Ctailwind%2Cthreejs%2Craspberrypi%2Carduino%2Cgit&theme=light&perline=7" alt="Python, FastAPI, Flask, OpenCV, Rust, WebAssembly, Next.js, React, TypeScript, Tailwind CSS, Three.js, Raspberry Pi, Arduino, Git" />
   </picture>
 </p>
 
@@ -48,13 +48,14 @@ Student developer from Kaohsiung, Taiwan. I turn transport data into web pages y
 <p>
   <a href="https://kbs0830.com/projects/kbs0830-web"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/kbs0830-web-dark.png" /><img src="assets/kbs0830-web.png" alt="個人網站 kbs0830.com：部署不停站，一般部署的停站時間 3.5～4.7 秒 → 0 秒。自架在桌機、經 Cloudflare Tunnel 對外的個人網站。Self-hosted personal website" width="400" vspace="4" /></picture></a>
   <a href="https://kbs0830.com/projects/fr24-receiver"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/fr24-receiver-dark.png" /><img src="assets/fr24-receiver.png" alt="自架 FR24 雷達站：解碼從一則都沒有到 41 分鐘 6,663 則。樹莓派＋SDR 電視棒接收飛機的 ADS-B 訊號，即時狀態接到網站上。Home ADS-B flight receiver" width="400" vspace="4" /></picture></a>
-  <a href="https://kbs0830.com/projects/election-map"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/election-map-dark.png" /><img src="assets/election-map.png" alt="台灣選舉地圖：細到 368 個鄉鎮市區。中選會開放資料做成的互動地圖，細到 368 個鄉鎮市區。Interactive Taiwan election map" width="400" vspace="4" /></picture></a>
+  <a href="https://kbs0830.com/projects/election-map"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/election-map-dark.png" /><img src="assets/election-map.png" alt="台灣選舉地圖：中選會開放資料做成的互動地圖，20 多個專題頁，細到 7,781 個村里與 17,795 個投開票所。Interactive Taiwan election map down to 7,781 villages" width="400" vspace="4" /></picture></a>
   <a href="https://kbs0830.com/projects/auto-following-robot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/auto-following-robot-dark.png" /><img src="assets/auto-following-robot.png" alt="自動跟隨機器人：2024 全國專題競賽動力機械群佳作。Jetson Nano＋YOLOv8 即時追蹤，2024 全國專題競賽佳作。Person-following robot with YOLOv8" width="400" vspace="4" /></picture></a>
-  <a href="https://kbs0830.com/tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.png" /><img src="assets/tools.png" alt="台日旅行與生活小工具。日幣換匯比價、日本天氣穿搭、機場距離等超過 50 個台日旅行小工具，免登入。Free travel tools for Taiwan and Japan" width="400" vspace="4" /></picture></a>
+  <a href="https://kbs0830.com/tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.png" /><img src="assets/tools.png" alt="旅行、交通與生活小工具。日幣換匯比價、日本天氣穿搭、機場距離等超過 60 個小工具，免登入。Free travel and transport tools for Taiwan and Japan" width="400" vspace="4" /></picture></a>
   <a href="https://kbs0830.com/projects/signalforge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/signalforge-dark.png" /><img src="assets/signalforge.png" alt="SignalForge：邊緣運算智慧號誌。用 Rust 寫的邊緣運算智慧紅綠燈，小組課程專題，和 StreetLab 街道斷面同在交通研究網站。Smart traffic signals written in Rust" width="400" vspace="4" /></picture></a>
 </p>
 
-- [交通研究](https://traffic.kbs0830.com)：[路口號誌 SignalForge](https://traffic.kbs0830.com/signal) 和[街道斷面 StreetLab](https://traffic.kbs0830.com/street) 在同一個網站；街道斷面可以拖一拖車道和人行道的寬度，看一條路能載多少人、過馬路要幾秒
+- [交通研究](https://traffic.kbs0830.com)：[路口號誌 SignalForge](https://traffic.kbs0830.com/signal) 和[街道斷面 StreetLab](https://traffic.kbs0830.com/street) 在同一個網站，也能試[幽靈塞車](https://traffic.kbs0830.com/street/jam)、[四向路口的人車衝突](https://traffic.kbs0830.com/street/crossing)和[四個路口的綠波](https://traffic.kbs0830.com/street/wave)
+- [taiwan-rail-rs](https://github.com/kbs0830/taiwan-rail-rs)：鐵道班距、連鎖誤點與轉乘計算的開源程式庫，用 Rust 寫，也能編成 WebAssembly 在瀏覽器跑
 
 → [其他作品與課程專題](https://kbs0830.com/#portfolio)
 
