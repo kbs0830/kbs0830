@@ -63,10 +63,10 @@ Student developer from Kaohsiung, Taiwan. I turn transport data into web pages y
 
 <!-- BLOG-POST-LIST:START -->
 - [在瀏覽器裡解單線調度：0.25 秒內排得出多好](https://kbs0830.com/blog/rail-dispatch-wasm-solver)
+- [慢一點能省多少：在瀏覽器裡同時比時間、票價、轉乘](https://kbs0830.com/blog/rail-time-fare-transfers-in-browser)
 - [台版 S24+ 連上 5G SA 了：三星說不支援，我刷了兩次](https://kbs0830.com/blog/galaxy-s24-plus-5g-sa)
 - [日本旅遊預算用官方數字抓：換城市總額為什麼不變、機票為什麼空白](https://kbs0830.com/blog/japan-trip-budget-official-data)
 - [把 Windows 11 工作列換成 Smooth：先驗檔案，試用五小時才換](https://kbs0830.com/blog/smooth-windows-11-taskbar-replacement)
-- [滑鼠只是滑過連結，資料就送出去了](https://kbs0830.com/blog/speculation-rules-hover-sends-url)
 <!-- BLOG-POST-LIST:END -->
 
 → [全部文章](https://kbs0830.com/blog)
